@@ -1,0 +1,109 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #9c9ca0;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+
+#root {
+    max-width: 600px;
+    margin: auto;
+    background: rgb(195, 189, 189);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(20, 20, 20, 0.12);
+}
+
+
+#inputDiv {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#inputDiv div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #18141f;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #d8ccef;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus {
+    border-color: #010001;
+    box-shadow: 0 0 5px rgba(128, 90, 213, 0.25);
+}
+
+
+#addTodo {
+    background: #4d2121;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#addTodo:hover {
+    background: #322352;
+}
+
+
+#listTodo {
+    margin-top: 25px;
+}
+
+
+#listTodo > div {
+    background: #f8f5ff;
+    border-left: 5px solid #3f305d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(80, 50, 130, 0.08);
+}
+
+#listTodo p {
+    margin-bottom: 8px;
+    color: #42365c;
+    font-size: 14px;
+}
+
+
+#listTodo button {
+    background: #e85d75;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#listTodo button:hover {
+    background: #c83d58;
+}
