@@ -95,38 +95,71 @@
     <div id="quizList"></div>
 
     <script>
-        let addBtn = document.querySelector("#addBtn");
-            let questionInput = document.querySelector("#questionInput")
-            let optionA = document.querySelector("#optionA")
-            let optionB = document.querySelector("#optionB")
-            let optionC = document.querySelector("#optionC")
-            let optionD = document.querySelector("#optionD")
-            addBtn.addEventListener("click",function(){
-                let questionValue = questionInput.value;
-                let optionAValue = optionA.value;
-                 let optionBValue = optionB.value;
-                  let optionCValue = optionC.value;
-                   let optionDValue = optionD.value;
-       let isNotEmpty = questionValue!="" && optionAValue !="" && optionBValue !=""&& optionCValue !="" &&optionDValue!=""
-         if(isNotEmpty){
-           // alert("creating questions")
-           let questionCard = document.createElement("div");
-           let innerElements = `<h3> ${questionValue}</h3>
-           <ul>
-            <li>A. ${optionAValue}</li>
-            <li>A. ${optionBValue}</li>
-            <li>A. ${optionCValue}</li>
-            <li>A. ${optionDValue}</li>
-            </ul><button class="delete-btn">Delete</button>`;
-            questionCard.innerHTML=innerElements;
-                questionCard.className="question-card";
-                quizList.appendChild(questionCard);
-                //clear input
-            } else {
-                alert("one of the filed is empty");
-            }
-         
-})
+      
+let addBtn = document.querySelector("#addBtn");
+
+let questionInput = document.querySelector("#questionInput");
+let optionA = document.querySelector("#optionA");
+let optionB = document.querySelector("#optionB");
+let optionC = document.querySelector("#optionC");
+let optionD = document.querySelector("#optionD");
+
+let quizList = document.querySelector("#quizList");
+
+addBtn.addEventListener("click", function() {
+
+    let questionValue = questionInput.value;
+    let optionAValue = optionA.value;
+    let optionBValue = optionB.value;
+    let optionCValue = optionC.value;
+    let optionDValue = optionD.value;
+
+    let isNotEmpty = questionValue != "" &&
+        optionAValue != "" &&
+        optionBValue != "" &&
+        optionCValue != "" &&
+        optionDValue != "";
+
+    if (isNotEmpty) {
+
+        let questionCard = document.createElement("div");
+
+        let innerElements = `
+            <h3>${questionValue}</h3>
+            <ul>
+                <li>A. ${optionAValue}</li>
+                <li>B. ${optionBValue}</li>
+                <li>C. ${optionCValue}</li>
+                <li>D. ${optionDValue}</li>
+            </ul>
+            <button class="delete-btn">Delete</button>
+        `;
+
+        questionCard.innerHTML = innerElements;
+        questionCard.className = "question-card";
+
+        quizList.appendChild(questionCard);
+
+        // Delete question
+        let deleteBtn = questionCard.querySelector(".delete-btn");
+
+        deleteBtn.addEventListener("click", function() {
+            questionCard.remove();
+        });
+
+        // Clear input fields
+        questionInput.value = "";
+        optionA.value = "";
+        optionB.value = "";
+        optionC.value = "";
+        optionD.value = "";
+
+    } else {
+        alert("One of the fields is empty");
+    }
+
+});
+  
 
     </script>
 
@@ -134,8 +167,3 @@
 </body>
 
 </html>
-
-
-
-
-    
